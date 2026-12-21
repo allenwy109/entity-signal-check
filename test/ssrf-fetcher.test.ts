@@ -10,9 +10,16 @@ const publicLookup = async () => [{ address: '93.184.216.34', family: 4 }];
 test('SSRF guard rejects local, metadata, schemes, IPv6, and mapped IPv4', async () => {
   const blocked = [
     'http://localhost/', 'http://127.0.0.1/', 'http://169.254.169.254/', 'file:///etc/passwd',
-    'http://[::1]/', 'http://[::ffff:127.0.0.1]/', 'ftp://example.com/', 'javascript:alert(1)'
+    'http://[::1]/', 'http://[::ffff:127.0.0.1]/', 'http://[::127.0.0.1]/',
+    'http://[::10.0.0.1]/', 'http://[::169.254.169.254]/', 'http://[::7f00:1]/',
+    'http://[2002:7f00:1::1]/', 'ftp://example.com/', 'javascript:alert(1)'
   ];
   for (const url of blocked) await assert.rejects(validateAndResolveUrl(url, { lookup: publicLookup }), SsrfError, url);
+});
+
+test('SSRF guard accepts a public IPv6 literal', async () => {
+  const url = await validateAndResolveUrl('http://[2606:4700::1111]/');
+  assert.equal(url.hostname, '[2606:4700::1111]');
 });
 
 test('SSRF guard rejects a hostname when any DNS answer is blocked', async () => {

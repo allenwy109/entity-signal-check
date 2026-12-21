@@ -32,6 +32,10 @@ curl -X POST http://localhost:3000/api/check \
 
 For quick testing, `GET /api/check?companyName=Example&websiteUrl=https%3A%2F%2Fexample.com` is also supported. Requests are limited to 10 per minute per client IP. Inputs are processed in memory and are never persisted.
 
+### Rate limiting
+
+`/api/check` is limited to 10 requests per minute per client IP by a Vercel Firewall (WAF) rate limit rule. The rule applies across serverless instances and returns HTTP 429. The in-process limiter is kept as defense in depth. Client IP comes from the platform headers `x-vercel-forwarded-for` and `x-real-ip`.
+
 ## Zero-cost design and deployment
 
 The browser app is static HTML, CSS, and JavaScript in `public/`. The API is a Node serverless function in `api/check.ts`. Runtime code uses only platform APIs and has zero runtime npm dependencies. `vercel.json` configures the function for Vercel Hobby free tier constraints. The local server uses the same API handler as deployment.

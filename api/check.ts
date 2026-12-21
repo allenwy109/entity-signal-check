@@ -13,11 +13,14 @@ function send(res: ServerResponse, status: number, value: unknown, headers: Reco
   res.end(JSON.stringify(value));
 }
 
-function clientIp(req: IncomingMessage): string {
+export function clientIp(req: IncomingMessage): string {
+  const header = (name: string) => {
+    const value = req.headers[name];
+    return (Array.isArray(value) ? value[0] : value)?.trim();
+  };
   const forwarded = req.headers['x-forwarded-for'];
-  const first = (Array.isArray(forwarded) ? forwarded[0] : forwarded)?.split(',')[0]?.trim();
-  const real = req.headers['x-real-ip'];
-  return first || (Array.isArray(real) ? real[0] : real) || req.socket.remoteAddress || 'unknown';
+  const fallback = (Array.isArray(forwarded) ? forwarded.at(-1) : forwarded)?.split(',').at(-1)?.trim();
+  return header('x-vercel-forwarded-for') || header('x-real-ip') || fallback || req.socket.remoteAddress || 'unknown';
 }
 
 async function readBody(req: ApiRequest): Promise<unknown> {
