@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Entity Signal Check</title>
+  <meta name="description" content="Check the entity signals published on your company website.">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="masthead">
+    <a class="wordmark" href="/">Entity Signal Check</a>
+    <span class="utility">Website signal review</span>
+  </header>
+  <main>
+    <section class="intro">
+      <p class="eyebrow">A focused site audit</p>
+      <h1>See how clearly your website identifies your company.</h1>
+      <p class="lede">Review nine deterministic signals across homepage metadata, structured data, About content, llms.txt, and robots.txt.</p>
+    </section>
+
+    <section class="panel input-panel" aria-labelledby="form-title">
+      <div class="section-heading">
+        <span>01</span>
+        <h2 id="form-title">Run a check</h2>
+      </div>
+      <form id="check-form">
+        <label>Company Name <input id="company-name" name="companyName" required maxlength="100" autocomplete="organization" placeholder="Acme Studio"></label>
+        <label>Website URL <input id="website-url" name="websiteUrl" required type="text" inputmode="url" placeholder="https://example.com"></label>
+        <label>Optional One-line Description <input id="description" name="description" maxlength="280" placeholder="Independent design and research studio"></label>
+        <div class="actions">
+          <button class="primary" type="submit">Run Check</button>
+          <button class="secondary" type="button" id="example-button">Example</button>
+          <span id="working" role="status" aria-live="polite"></span>
+        </div>
+      </form>
+      <p class="privacy-note">Inputs are used only for this request and are not persisted.</p>
+    </section>
+
+    <section id="result" class="result" hidden aria-live="polite">
+      <div class="result-header">
+        <div><p class="eyebrow">Site report</p><h2 id="result-title">Check result</h2></div>
+        <span id="sample-badge" class="sample-badge" hidden>Example (Sample data, no live fetch)</span>
+      </div>
+      <div id="error" class="error" hidden></div>
+      <div id="report" hidden>
+        <div id="summary" class="summary"></div>
+        <section class="signals-section"><h3>Extracted signals</h3><div id="signals" class="signals"></div></section>
+        <section class="rules-section"><h3>Criteria C1 to C9</h3><div id="rules" class="rules"></div></section>
+      </div>
+      <p class="disclaimer">This checks signals on your own site only. It does not query ChatGPT, Claude or any AI engine, and does not show why an AI answer links elsewhere.</p>
+    </section>
+
+    <p class="disclaimer home-disclaimer">This checks signals on your own site only. It does not query ChatGPT, Claude or any AI engine, and does not show why an AI answer links elsewhere.</p>
+  </main>
+  <footer>Built by AIOTFY <a href="https://aiotfy.com/contact">aiotfy.com/contact</a></footer>
+  <script src="/app.js" defer></script>
+</body>
+</html>
